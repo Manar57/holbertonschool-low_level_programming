@@ -25,6 +25,8 @@ The leaked memory is exactly 6 bytes because `"Alice"` contains 5 characters plu
 
 Bob's struct and name are both freed correctly.
 
+`person_new()` allocates both blocks (the struct and its name) on the heap and hands ownership to `main()`, so `main()` must free `p->name` first, then `p`. The leak happens when `person_free_partial(alice)` runs (line 69): the name is still allocated, but its only pointer was inside the freed struct.
+
 Valgrind showed 5 allocs, 4 frees and 1,066 bytes allocated in total. "still reachable" was 0 bytes. The only leaked block was Alice's name.
 
 ## 2. aliasing_example.c
