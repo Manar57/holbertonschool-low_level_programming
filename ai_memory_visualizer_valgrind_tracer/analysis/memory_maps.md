@@ -36,6 +36,8 @@ The `marker` variable belongs to `walk_stack()`, so it stays alive until its own
 
 The "enter" and "exit" calls at the same depth may show the same address, but they are different variables with different lifetimes.
 
+These local variables have automatic storage and, in this program, live in stack frames (the C standard guarantees their lifetime, not their physical location). They stop being valid when their function returns, even if the old bytes are still in memory.
+
 ## 2. aliasing_example.c
 
 ### Stack and heap, step by step
@@ -75,6 +77,8 @@ No new memory is allocated when assigning `b = a`. Only the address is copied.
 The array was allocated by `make_numbers()`, but after its address is returned, `main()` is responsible for freeing it.
 
 Both pointers refer to the same allocation, so the memory should only be freed once.
+
+The array's lifetime starts at `malloc()` (line 12) and ends at `free(a)` (line 38). It survives the return of `make_numbers()`, but after line 38 both `a` and `b` are dangling pointers.
 
 ### Use-after-free
 
