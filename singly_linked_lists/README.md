@@ -6,3 +6,4 @@ C project about building and using singly linked lists.
 | --- | --- |
 | `lists.h` | Header file with the `list_t` struct and prototypes |
 | `0-print_list.c` | Prints all elements of a `list_t` list |
+| `1-list_len.c` | Returns the number of elements in a `list_t` list |
