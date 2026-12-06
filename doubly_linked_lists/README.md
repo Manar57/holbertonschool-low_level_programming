@@ -8,6 +8,7 @@ This project covers doubly linked lists in C using the `dlistint_t` structure.
 |------|-------------|
 | `lists.h` | Header file with the struct and function prototypes |
 | `0-print_dlistint.c` | Prints all elements of a `dlistint_t` list |
+| `1-dlistint_len.c` | Returns the number of elements in a `dlistint_t` list |
 
 ## Compilation
 
