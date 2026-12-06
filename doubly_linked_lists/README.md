@@ -1,0 +1,15 @@
+# Doubly Linked Lists
+
+This project covers doubly linked lists in C using the `dlistint_t` structure.
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `lists.h` | Header file with the struct and function prototypes |
+| `0-print_dlistint.c` | Prints all elements of a `dlistint_t` list |
+
+## Compilation
+
+    gcc -Wall -pedantic -Werror -Wextra -std=gnu89 *.c -o a
+
